@@ -1,0 +1,248 @@
+/**
+ * Design Cart Xmas
+ * Code: design-cart-xmas
+ * Autor: Paweł Nosko — https://www.designcart.pl/pawel-nosko.html
+ * Firma: Design Cart — https://www.designcart.pl/
+ */
+
+body.dcx-admin #wpcontent {
+  padding-left: 0;
+}
+
+body.dcx-admin #wpbody-content {
+  padding-bottom: 0;
+}
+
+body.dcx-admin .wrap.dcx-wrap {
+  margin: 0;
+  max-width: none;
+}
+
+body.dcx-admin .wrap.dcx-wrap > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+body.dcx-admin #wpbody-content > .notice,
+body.dcx-admin #wpbody-content > .updated,
+body.dcx-admin #wpbody-content > .error {
+  display: none !important;
+}
+
+.dcx-page {
+  min-height: calc(100vh - 32px);
+  margin: 0;
+  padding-bottom: 3rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(31, 162, 140, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 95% 0%, rgba(28, 167, 202, 0.12), transparent 50%),
+    linear-gradient(180deg, #eef4f3 0%, #f1f5f9 100%);
+  font-family: var(--dc-font, "Segoe UI", system-ui, sans-serif);
+}
+
+.dcx-page .dc-page__wrap {
+  max-width: 1100px;
+  margin: -2.5rem auto 0;
+  padding: 0 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.dcx-page .dc-form-card {
+  margin-top: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+  background: #fff;
+}
+
+.dcx-page .dc-form-card__body {
+  padding: 1.35rem 1.5rem 1.75rem;
+}
+
+.dcx-page .dc-form.dc-form--full {
+  max-width: none !important;
+  width: 100% !important;
+  gap: 0;
+}
+
+.dcx-page .dc-form-card,
+.dcx-page .dc-interface,
+.dcx-page .dc-tab-panels,
+.dcx-page .dc-tab-panel,
+.dcx-page .dc-section-card {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.dcx-page [hidden] {
+  display: none !important;
+}
+
+/* Tabs — force hide/show (WordPress must not stack panels) */
+.dcx-page .dc-tab-panels {
+  display: block;
+  width: 100%;
+}
+
+.dcx-page .dc-tab-panel {
+  display: none !important;
+}
+
+.dcx-page .dc-tab-panel.dc-active,
+.dcx-page .dc-tab-panel.is-active {
+  display: block !important;
+}
+
+.dcx-page .dc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.dcx-page .dc-field--last {
+  margin-bottom: 0;
+}
+
+.dcx-page .dcx-lang-field {
+  display: block;
+  width: 100%;
+}
+
+.dcx-page .dcx-lang-field[hidden] {
+  display: none !important;
+}
+
+.dcx-page .dc-input,
+.dcx-page .dc-textarea,
+.dcx-page .dc-select {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+.dcx-page .dc-textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.dcx-page .dc-row {
+  display: grid;
+  gap: 1rem 1.15rem;
+  margin-bottom: 1.15rem;
+  width: 100%;
+}
+
+.dcx-page .dc-row .dc-field {
+  margin-bottom: 0;
+}
+
+@media (min-width: 720px) {
+  .dcx-page .dc-row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dcx-page .dc-colorpicker {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+.dcx-page .dc-colorpicker.dc-open {
+  z-index: 80;
+}
+
+.dcx-page .dc-colorpicker__popover {
+  z-index: 90;
+}
+
+.dcx-page .dc-section-card {
+  overflow: visible;
+  margin-bottom: 1.25rem;
+}
+
+.dcx-page .dc-section-card:last-child {
+  margin-bottom: 0;
+}
+
+.dcx-page .dc-section-card__head {
+  margin-bottom: 1rem;
+}
+
+.dcx-page .dc-hint {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.dcx-page .dc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dcx-page .dc-toggle {
+  margin-top: 0.25rem;
+}
+
+/* Alerts */
+.dcx-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dcx-alert--ok {
+  background: rgba(31, 162, 140, 0.12);
+  color: #0d6b5c;
+  border: 1px solid rgba(31, 162, 140, 0.28);
+}
+
+.dcx-alert i {
+  margin-top: 0.15rem;
+}
+
+/* Font Awesome 4 — protect icons from .dc-btn / .dc-interface font inheritance. */
+.dcx-page .fa,
+.dcx-page .fa:before,
+.dc-hero .fa,
+.dc-hero .fa:before,
+.dc-interface .fa,
+.dc-interface .fa:before {
+  font-family: FontAwesome !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dcx-page code {
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: #f1f5f9;
+}

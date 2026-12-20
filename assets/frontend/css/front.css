@@ -1,0 +1,343 @@
+/**
+ * Design Cart Xmas
+ * Code: design-cart-xmas
+ * Autor: Paweł Nosko — https://www.designcart.pl/pawel-nosko.html
+ * Firma: Design Cart — https://www.designcart.pl/
+ */
+/**
+ * Design Cart Xmas — storefront styles
+ */
+
+.dc-xmas {
+  --dcx-title-font: 'Great Vibes', 'Playfair Display', cursive;
+  --dcx-title-size: 150px;
+  --dcx-title-weight: 400;
+  --dcx-title-color: #fff4de;
+  --dcx-title-align: center;
+  --dcx-title-transform: none;
+  --dcx-body-font: 'Playfair Display', Georgia, serif;
+  --dcx-body-size: 19px;
+  --dcx-body-weight: 500;
+  --dcx-body-color: #8f1428;
+  --dcx-body-align: center;
+  --dcx-body-transform: none;
+  --dcx-cta-font: 'Playfair Display', Georgia, serif;
+  --dcx-cta-size: 18px;
+  --dcx-cta-weight: 600;
+  --dcx-cta-color: #8f1428;
+  --dcx-cta-align: center;
+  --dcx-cta-transform: none;
+  font-family: Georgia, serif;
+  color: #5a1a24;
+}
+
+.dc-xmas,
+.dc-xmas *,
+.dc-xmas *::before,
+.dc-xmas *::after {
+  box-sizing: border-box;
+}
+
+.dc-xmas__ov {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 0, 8, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.dc-xmas.is-open .dc-xmas__ov {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.5s ease, visibility 0s linear 0s;
+}
+
+.dc-xmas__card {
+  position: relative;
+  width: 94vw;
+  height: 92vh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #b8142b;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transform: perspective(1600px) rotateX(-28deg) scale(0.75);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.5s ease;
+}
+
+.dc-xmas.is-open .dc-xmas__card {
+  transform: none;
+  opacity: 1;
+}
+
+.dc-xmas__layer {
+  position: absolute;
+  inset: -6%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.dc-xmas__layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dc-xmas__snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Treść ─── */
+.dc-xmas__content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4vh 5vw 27vh;
+  perspective: 900px;
+  pointer-events: none;
+}
+
+.dc-xmas__kicker {
+  width: 100%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(14px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  color: #ffd9a0;
+  text-align: var(--dcx-title-align);
+  margin: 0;
+}
+
+.dc-xmas__title {
+  width: 100%;
+  font-family: var(--dcx-title-font);
+  font-size: clamp(40px, 10vw, var(--dcx-title-size));
+  font-weight: var(--dcx-title-weight);
+  line-height: 1.05;
+  color: var(--dcx-title-color);
+  text-align: var(--dcx-title-align);
+  text-transform: var(--dcx-title-transform);
+  margin: 0.04em 0 0.16em;
+  text-shadow: 0 2px 0 #e8c58f, 0 4px 0 #c9975a, 0 10px 16px rgba(70, 0, 10, 0.55);
+}
+
+.dc-xmas__wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  filter: drop-shadow(0 12px 16px rgba(60, 0, 10, 0.45));
+  will-change: transform;
+}
+
+.dc-xmas__plate {
+  position: relative;
+  max-width: min(580px, 82vw);
+  padding: 22px 32px;
+  background: #fff3dc;
+  color: var(--dcx-body-color);
+  font-family: var(--dcx-body-font);
+  font-size: clamp(13px, 1.45vw, var(--dcx-body-size));
+  font-weight: var(--dcx-body-weight);
+  line-height: 1.65;
+  text-align: var(--dcx-body-align);
+  text-transform: var(--dcx-body-transform);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%);
+}
+
+.dc-xmas__plate::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #d6b27c 50%, transparent 50%);
+}
+
+.dc-xmas__plate p {
+  margin: 0;
+}
+
+.dc-xmas__cta {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 22px;
+  padding: 14px 28px;
+  border: 0;
+  background: #ffd45c;
+  color: var(--dcx-cta-color);
+  font-family: var(--dcx-cta-font);
+  font-size: var(--dcx-cta-size);
+  font-weight: var(--dcx-cta-weight);
+  line-height: 1.2;
+  text-transform: var(--dcx-cta-transform);
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.dc-xmas__cta--left {
+  align-self: flex-start;
+}
+
+.dc-xmas__cta--center {
+  align-self: center;
+}
+
+.dc-xmas__cta--right {
+  align-self: flex-end;
+}
+
+.dc-xmas__cta:hover,
+.dc-xmas__cta:focus {
+  color: var(--dcx-cta-color);
+  text-decoration: none;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.dc-xmas__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: #fff3dc;
+  color: #b8142b;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.dc-xmas__close::before {
+  content: "\2715";
+  display: block;
+  line-height: 46px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.dc-xmas__cta:focus-visible,
+.dc-xmas__close:focus-visible {
+  outline: 3px solid #ffd45c;
+  outline-offset: 3px;
+}
+
+/* ─── Animacje wejścia ─── */
+.dc-xmas__pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.dc-xmas__drop,
+.dc-xmas__rise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.dc-xmas.is-open .dc-xmas__pop {
+  animation: dcxPop 1s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.dc-xmas.is-open .dc-xmas__drop {
+  animation: dcxDrop 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.dc-xmas.is-open .dc-xmas__rise {
+  animation: dcxRise 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation-delay: 0.8s;
+}
+
+.dc-xmas.is-open .dc-xmas__kicker,
+.dc-xmas.is-open .dc-xmas__title,
+.dc-xmas.is-open .dc-xmas__wrap {
+  animation: dcxFade 1s ease both;
+}
+
+.dc-xmas.is-open .dc-xmas__kicker {
+  animation-delay: 0.3s;
+}
+
+.dc-xmas.is-open .dc-xmas__title {
+  animation-delay: 0.5s;
+}
+
+.dc-xmas.is-open .dc-xmas__wrap {
+  animation-delay: 0.8s;
+}
+
+.dc-xmas__tw {
+  animation: dcxTw 3s ease-in-out infinite;
+}
+
+.dc-xmas__nose {
+  animation: dcxTw 1.6s ease-in-out infinite;
+}
+
+@keyframes dcxPop {
+  from { transform: scale(0.2, 0.02); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes dcxDrop {
+  from { transform: translateY(-480px) rotate(-10deg); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: none; }
+}
+
+@keyframes dcxRise {
+  from { transform: translateY(140px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes dcxFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dcxTw {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-xmas.is-open .dc-xmas__pop,
+  .dc-xmas.is-open .dc-xmas__drop,
+  .dc-xmas.is-open .dc-xmas__rise,
+  .dc-xmas.is-open .dc-xmas__kicker,
+  .dc-xmas.is-open .dc-xmas__title,
+  .dc-xmas.is-open .dc-xmas__wrap,
+  .dc-xmas__tw,
+  .dc-xmas__nose {
+    animation: none;
+  }
+}
